@@ -2,10 +2,11 @@
   "name": "medora-template",
   "version": "2.0.0",
   "private": true,
-  "scripts": {
-    "dev": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --watch",
-    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify"
-  },
+"scripts": {
+  "copy:preline": "node -e \"require('fs').copyFileSync('node_modules/preline/dist/preline.js','assets/js/preline.js')\"",
+  "dev": "npm run copy:preline && tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --watch",
+  "build": "npm run copy:preline && tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify"
+},
   "dependencies": {
     "preline": "^3.0.0"
   },
